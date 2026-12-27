@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #FAF7F2;
+  --bg-card: #FFFFFF;
+  --border-warm: #E5DDD0;
+  --text-ink: #1C1917;
+  --text-muted-ink: #645E57;
+  --primary-terracotta: #C2593F;
+  --primary-terracotta-tint: #FBF0EC;
+  --secondary-forest: #1E3F35;
+  --secondary-forest-tint: #E8F0ED;
+  --tertiary-sage: #8A9A86;
+  --tertiary-sage-tint: #EEF2EC;
+  --accent-blush: #F4C8C2;
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  min-height: 100%;
+}

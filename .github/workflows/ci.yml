@@ -1,0 +1,50 @@
+name: VachanLoop CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Ruff lint
+        run: ruff check backend
+      - name: Run pytest
+        env:
+          AUTH_DISABLED: "true"
+          DATABASE_URL: ""
+          SARVAM_API_KEY: "ci-dummy-key"
+        run: pytest backend/tests -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Typecheck & build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: npx tsc --noEmit && npm run build

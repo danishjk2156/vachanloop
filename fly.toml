@@ -1,0 +1,28 @@
+app = "vachanloop-api"
+primary_region = "bom"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+  context = "backend"
+
+[env]
+  AUTH_DISABLED = "false"
+  PORT = "8000"
+  STORAGE_BACKEND = "local"
+  DAILY_MAX_PAGES = "10"
+  DAILY_MAX_STT_SECONDS = "300"
+  DAILY_MAX_TTS_CHARS = "4000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  grace_period = "15s"
+  interval = "30s"
+  method = "GET"
+  path = "/health"
+  timeout = "5s"
