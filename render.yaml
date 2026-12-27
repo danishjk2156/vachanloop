@@ -29,3 +29,20 @@ services:
         value: "4000"
       - key: SENTRY_DSN
         sync: false
+
+  - type: web
+    name: vachanloop-web
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: NEXT_PUBLIC_ENABLE_DEV_TELEMETRY
+        value: "false"
