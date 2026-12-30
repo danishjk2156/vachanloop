@@ -1,10 +1,10 @@
 """Application settings loaded safely from environment variables."""
 
 from functools import lru_cache
+import json
 from pathlib import Path
-from typing import Any
 
-from pydantic import field_validator
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,7 +29,9 @@ class Settings(BaseSettings):
     supabase_jwt_secret: str = ""
     # Dev-only convenience flag: MUST stay false in production so missing JWTs fail closed (401).
     auth_disabled: bool = False
-    cors_origins: list[str] = ["http://localhost:3000"]
+    # WHY: Store as str so pydantic-settings never tries json.loads() on comma-separated
+    # env vars like CORS_ORIGINS=https://app.example.com before validators run.
+    cors_origins_raw: str = Field(default="http://localhost:3000", alias="CORS_ORIGINS")
     max_retries: int = 4
     base_backoff_seconds: float = 0.5
 
@@ -50,17 +52,14 @@ class Settings(BaseSettings):
     max_upload_mb: int = 5
     sentry_dsn: str = ""
 
-    @field_validator("cors_origins", mode="before")
-    @classmethod
-    def _parse_cors_origins(cls, value: Any) -> list[str]:
-        if isinstance(value, str):
-            stripped = value.strip()
-            if stripped.startswith("["):
-                import json
-
-                return [str(item).strip() for item in json.loads(stripped) if str(item).strip()]
-            return [origin.strip() for origin in stripped.split(",") if origin.strip()]
-        return value
+    @property
+    def cors_origins(self) -> list[str]:
+        stripped = (self.cors_origins_raw or "").strip()
+        if not stripped:
+            return ["http://localhost:3000"]
+        if stripped.startswith("["):
+            return [str(item).strip() for item in json.loads(stripped) if str(item).strip()]
+        return [origin.strip() for origin in stripped.split(",") if origin.strip()]
 
     @property
     def is_postgres(self) -> bool:

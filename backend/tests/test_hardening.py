@@ -33,8 +33,10 @@ def test_health_and_ready_endpoints(hardening_client: TestClient) -> None:
 
 
 def test_cors_origins_parses_comma_separated_env() -> None:
-    s = Settings(cors_origins="https://a.vercel.app, https://b.vercel.app")
+    s = Settings(CORS_ORIGINS="https://a.vercel.app, https://b.vercel.app")
     assert s.cors_origins == ["https://a.vercel.app", "https://b.vercel.app"]
+    s_json = Settings(CORS_ORIGINS='["https://c.onrender.com"]')
+    assert s_json.cors_origins == ["https://c.onrender.com"]
 
 
 def test_upload_rejects_spoofed_magic_bytes_and_oversized_file(
