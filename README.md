@@ -5,6 +5,48 @@
 
 ---
 
+## How VachanLoop Works (Visual Tour for Everyone)
+
+You don't need to be technical to use VachanLoop. Here is what the app looks like and how it helps you actually remember the physical books you read—in **5 simple steps**.
+
+### 1. Welcome Page — Try It Before Signing Up
+Open VachanLoop to see the simple 3-step promise: **keep reading real paper**, **speak what you remember out loud**, and **get honest feedback** instead of generic chatbot praise.
+
+![VachanLoop Landing Page](docs/screenshots/01-landing.png)
+
+### 2. Try Real Bilingual Examples (Zero Setup)
+Right on the home page, you can preview real output from *1984* by George Orwell—without creating an account.
+
+- **Micro-Bridges** explain only the tricky English phrases in everyday Tamil + English (Tanglish), so you keep reading your actual book instead of translating every page.
+![Interactive Preview — Bilingual Micro-Bridges](docs/screenshots/02-demo-preview.png)
+
+- **Mastery Gate** shows simple progress bars for how well you understood the chapter, whether you missed a detail, and what to do next.
+![Interactive Preview — Mastery Gate](docs/screenshots/02b-demo-mastery.png)
+
+### 3. Your Bilingual Bookshelf (`/library`)
+Sign in to build your personal shelf of physical books. Pick the spoken language you think best in (Tamil + English, Hindi + English, Telugu + English, or 8 other Indian languages). Each book card tracks your **Mastery Progress**, lets you listen to a **45-second "Previously On..." audio recap** when you return days later, or opens your reading workspace.
+
+![VachanLoop Bookshelf](docs/screenshots/03-library.png)
+
+### 4. Book Workspace & 60-Second Voice Recall (`/books/[id]`)
+Upload 1–3 photos of tricky book pages (or a chapter PDF), close the book, and **tap the microphone** to explain what you just read in your own words—English, your mother tongue, or a natural mix of both. Your speech is transcribed right below, ready to check against the actual pages.
+
+![VachanLoop Book Workspace and Voice Recall Studio](docs/screenshots/04-workspace.png)
+
+### 5. Bilingual Micro-Bridges Inside Your Chapter
+Need help with tough idioms or phrases from a chapter? Switch to the **Micro-Bridges** tab to turn tricky English lines into natural, bite-sized equivalents in your preferred style (**code-mixed** or **modern-colloquial**).
+
+![VachanLoop Micro-Bridges Tab](docs/screenshots/05-micro-bridges.png)
+
+### 6. Simple, Private Sign-In (`/login`)
+Your books, scanned chapters, and reading progress stay private to your own account.
+
+![VachanLoop Sign-In Page](docs/screenshots/06-login.png)
+
+> **In short:** *Read a physical page → Snap a photo if it's tricky → Close the book and explain it out loud in your own language → See what you nailed and what you missed → Come back days later to a 45-second voice recap.*
+
+---
+
 ## Architecture Overview
 
 ```mermaid
